@@ -1,37 +1,34 @@
-[> for English version of README.md](README_EN.md)
+**English** | [한국어](README_ko.md)
 
 # Unity Sprite FullRect Replacer
 
-Unity Sprite 추출/교체 도구입니다.  
-본 문서는 **PyInstaller로 빌드된 exe 사용 기준**으로 작성되어 있습니다.
+A Unity Sprite extract/replace tool.
+This document is written with **PyInstaller-built EXE usage** as the default.
 
-## 주요 기능
+## Key Features
 
-1. Sprite 정보 추출(JSON)
-2. Sprite 교체 (JSON 기반 / 파일명 기반)
-3. Sprite 전체 추출(PNG + JSON)
-4. Sprite 일괄 Import(변경분만 반영, 없는 파일은 기본 스킵)
-5. 필터 추출
-   - 파일명 + PathID 기반(`--ids`, `--id`)
-   - 이름 기반(`--names`, `--name-contains`)
-6. 교체 모드
-   - `fullrect`: FullRect 강제
-   - `tightclip`: 이미지 알파 영역 기준 bbox로 타이트 클리핑
-   - `tightmesh`: 이미지 알파 외곽선 기반 폴리곤 메쉬로 타이트 클리핑
-7. 에셋 스캔
-   - 기본적으로 `_Data` 전체 재귀 스캔
-   - `.assets` 외 Unity 직렬화 파일 후보도 대상으로 시도(`UnityPy.load` 실패 파일은 자동 스킵)
+1. Export Sprite metadata (JSON)
+2. Replace Sprites (JSON-based / filename-based)
+3. Extract all Sprites (PNG + JSON)
+4. Batch import Sprites (changed-only by default, missing files skipped by default)
+5. Filtered extraction
+   - file name + PathID (`--ids`, `--id`)
+   - name-based (`--names`, `--name-contains`)
+6. Replacement modes
+   - `fullrect`: force FullRect
+   - `tightclip`: clip tightly to image alpha bounding box
+   - `tightmesh`: clip with a polygon mesh generated from image alpha outline
 
-## 실행 파일 준비
+## Executables
 
-배포판을 받았으면 아래 exe를 바로 실행하시면 됩니다.
+If you downloaded a release package, run these directly:
 
 - `unity_sprite_fullrect_replacer.exe`
 - `unity_sprite_fullrect_replacer_en.exe`
 - `UABEA_sprite_json_edit.exe`
 - `UABEA_sprite_json_edit_en.exe`
 
-소스에서 직접 빌드하는 경우:
+If you want to build from source:
 
 ```bash
 py -3.12 -m pip install -U pyinstaller UnityPy Pillow opencv-python-headless mapbox-earcut numpy
@@ -41,7 +38,7 @@ py -3.12 -m PyInstaller --onefile --name UABEA_sprite_json_edit UABEA_sprite_jso
 py -3.12 -m PyInstaller --onefile --name UABEA_sprite_json_edit_en UABEA_sprite_json_edit_en.py
 ```
 
-빌드 후 exe 위치:
+Built EXE paths:
 
 ```text
 dist\unity_sprite_fullrect_replacer.exe
@@ -50,119 +47,119 @@ dist\UABEA_sprite_json_edit.exe
 dist\UABEA_sprite_json_edit_en.exe
 ```
 
-## CLI 레퍼런스 (unity_sprite_fullrect_replacer.exe)
+## CLI Reference (unity_sprite_fullrect_replacer_en.exe)
 
-기본 형식:
+Basic format:
 
 ```bat
-unity_sprite_fullrect_replacer.exe [옵션]
+unity_sprite_fullrect_replacer_en.exe [options]
 ```
 
-옵션 목록(추출 / 삽입 / 공통):
+Option groups:
 
-### 공통
+### Common
 
 - `--gamepath PATH`
-  - 게임 루트 / `_Data` / 단일 Unity 자산 파일 경로(확장자 무관)
-  - 기본값: 없음(미지정 시 실행 중 입력)
+  - Game root / `_Data` / single `.assets` file path
+  - Default: none (prompts during execution if omitted)
 - `--mode fullrect|tightclip|tightmesh`
-  - 교체 모드 기본값
-  - 기본값: `fullrect`
+  - Default replacement mode
+  - Default: `fullrect`
 - `--verbose`
-  - 콘솔 로그를 `verbose.txt`에도 저장
-  - 기본값: `False`
+  - Also save console logs to `verbose.txt`
+  - Default: `False`
 
-### 추출
+### Extraction
 
 - `--parse`
-  - Sprite 메타 JSON 추출
-  - 기본값: `False`
+  - Export Sprite metadata JSON
+  - Default: `False`
 - `--extract-all`
-  - Sprite PNG 전체(또는 필터 대상) 추출 + JSON 생성(옵션)
-  - 기본값: `False`
+  - Extract all Sprite PNGs (or only filtered targets) + optional JSON output
+  - Default: `False`
 - `--ids IDS` / `--id IDS`
-  - 파일명+PathID 필터, 콤마/반복 지정 가능
-  - 예: `--ids "sharedassets0.assets:186,sharedassets0.assets:200"`
-  - 기본값: 없음
+  - file+PathID filter, supports comma-separated and repeated usage
+  - Example: `--ids "sharedassets0.assets:186,sharedassets0.assets:200"`
+  - Default: none
 - `--name NAME` / `--names NAME`
-  - Sprite 이름 필터 (반복/콤마 지정 가능)
-  - 기본값: 없음
+  - Sprite name filter (supports repeated usage / comma-separated)
+  - Default: none
 - `--name-contains TEXT`
-  - Sprite 이름 부분일치 필터 (반복/콤마 지정 가능)
-  - 기본값: 없음
+  - Partial name match filter (supports repeated usage / comma-separated)
+  - Default: none
 - `--output-dir PATH`
-  - `--extract-all` PNG 출력 폴더
-  - 기본값: `<스크립트폴더>\<게임이름>_sprites`
+  - PNG output directory for `--extract-all`
+  - Default: `<script_folder>\<game_name>_sprites`
 - `--json-out PATH`
-  - `--parse`/`--extract-all` JSON 출력 파일 경로
-  - 기본값: `<스크립트폴더>\<게임이름>_sprites.json`
+  - JSON output path for `--parse`/`--extract-all`
+  - Default: `<script_folder>\<game_name>_sprites.json`
 
-### 삽입
+### Insertion
 
 - `--list JSON_FILE`
-  - JSON 기반 Sprite 교체
-  - 기본값: 없음
+  - Replace Sprites from JSON mapping
+  - Default: none
 - `--replace-dir DIR`
-  - JSON 없이 파일명 기준으로 Sprite 교체할 PNG 폴더
-  - 기본값: 없음
+  - PNG directory for filename-based replacement without JSON
+  - Default: none
 - `--replace-recursive`
-  - `--replace-dir`에서 하위 폴더까지 PNG 탐색
-  - 기본값: `False`
+  - Recursively scan PNG files under `--replace-dir`
+  - Default: `False`
 - `--skip-missing` / `--no-skip-missing`
-  - `Replace_to` 파일 누락 시 스킵 여부
-  - 기본값: `--skip-missing`(켜짐)
+  - Toggle skip behavior when `Replace_to` file is missing
+  - Default: `--skip-missing` (enabled)
 - `--changed-only` / `--no-changed-only`
-  - 실제 변경분만 반영할지 여부
-  - 기본값: `--changed-only`(켜짐)
-- 주의: `--list`와 `--replace-dir`는 동시에 사용할 수 없습니다.
+  - Toggle changed-only write behavior
+  - Default: `--changed-only` (enabled)
+- Note: `--list` and `--replace-dir` are mutually exclusive.
 
-실행 예시:
+Examples:
 
-1. Sprite 메타 JSON 추출
+1. Export Sprite metadata JSON
 ```bat
-unity_sprite_fullrect_replacer.exe --gamepath "D:\Games\Game" --parse
+unity_sprite_fullrect_replacer_en.exe --gamepath "D:\Games\Game" --parse
 ```
 
-2. 전체 Sprite PNG 추출 + JSON 생성
+2. Extract all Sprite PNGs + generate JSON
 ```bat
-unity_sprite_fullrect_replacer.exe --gamepath "D:\Games\Game" --extract-all --output-dir ".\sprites_out" --json-out ".\sprites.json"
+unity_sprite_fullrect_replacer_en.exe --gamepath "D:\Games\Game" --extract-all --output-dir ".\sprites_out" --json-out ".\sprites.json"
 ```
 
-3. 파일명+PathID 필터 추출
+3. Extract with file+PathID filter
 ```bat
-unity_sprite_fullrect_replacer.exe --gamepath "D:\Games\Game_Data\sharedassets0.assets" --extract-all --ids "sharedassets0.assets:186"
+unity_sprite_fullrect_replacer_en.exe --gamepath "D:\Games\Game_Data\sharedassets0.assets" --extract-all --ids "sharedassets0.assets:186"
 ```
 
-4. 이름 필터 추출 (`--name` / `--names` 동일)
+4. Extract with name filter (`--name` and `--names` are equivalent)
 ```bat
-unity_sprite_fullrect_replacer.exe --gamepath "D:\Games\Game" --extract-all --name "字 A"
-unity_sprite_fullrect_replacer.exe --gamepath "D:\Games\Game" --extract-all --names "字 A"
+unity_sprite_fullrect_replacer_en.exe --gamepath "D:\Games\Game" --extract-all --name "字 A"
+unity_sprite_fullrect_replacer_en.exe --gamepath "D:\Games\Game" --extract-all --names "字 A"
 ```
 
-5. JSON 기반 교체 (fullrect)
+5. JSON-based replacement (fullrect)
 ```bat
-unity_sprite_fullrect_replacer.exe --gamepath "D:\Games\Game" --list ".\sprites.json" --mode fullrect
+unity_sprite_fullrect_replacer_en.exe --gamepath "D:\Games\Game" --list ".\sprites.json" --mode fullrect
 ```
 
-6. JSON 기반 교체 (tightclip)
+6. JSON-based replacement (tightclip)
 ```bat
-unity_sprite_fullrect_replacer.exe --gamepath "D:\Games\Game" --list ".\sprites.json" --mode tightclip
+unity_sprite_fullrect_replacer_en.exe --gamepath "D:\Games\Game" --list ".\sprites.json" --mode tightclip
 ```
 
-7. JSON 기반 교체 (tightmesh)
+7. JSON-based replacement (tightmesh)
 ```bat
-unity_sprite_fullrect_replacer.exe --gamepath "D:\Games\Game" --list ".\sprites.json" --mode tightmesh
+unity_sprite_fullrect_replacer_en.exe --gamepath "D:\Games\Game" --list ".\sprites.json" --mode tightmesh
 ```
 
-8. 파일명 기반 교체 (JSON 없이)
+8. Filename-based replacement (without JSON)
 ```bat
-unity_sprite_fullrect_replacer.exe --gamepath "D:\Games\Game" --replace-dir ".\sprites" --mode fullrect
+unity_sprite_fullrect_replacer_en.exe --gamepath "D:\Games\Game" --replace-dir ".\sprites" --mode fullrect
 ```
 
-## JSON 형식
+## JSON Format
 
-`--parse` 또는 `--extract-all`로 생성한 JSON을 수정해서 `--list`에 넣으면 됩니다.
-`Replace_to`를 상대경로로 적으면 **exe(또는 스크립트) 위치 기준**으로 해석됩니다.
+Edit JSON generated by `--parse` or `--extract-all`, then pass it to `--list`.
+If `Replace_to` is a relative path, it is resolved against the EXE (or script) directory.
 
 ```json
 {
@@ -182,95 +179,100 @@ unity_sprite_fullrect_replacer.exe --gamepath "D:\Games\Game" --replace-dir ".\s
 }
 ```
 
-## UABEA JSON 보정 스크립트 (UABEA_sprite_json_edit.exe / UABEA_sprite_json_edit_en.exe)
+## UABEA JSON Patch Script (UABEA_sprite_json_edit.exe / UABEA_sprite_json_edit_en.exe)
 
-`UABEA_sprite_json_edit.exe`(한국어), `UABEA_sprite_json_edit_en.exe`(영어)는 UABEA로 덤프한 Sprite JSON을 모드별로 보정합니다.
+`UABEA_sprite_json_edit.exe` (Korean) and `UABEA_sprite_json_edit_en.exe` (English) patch UABEA-dumped Sprite JSON by target mode.
 
-역할(모드별):
+What it does (by mode):
 - `fullrect`
-  - `settingsRaw`를 FullRect 비트로 변경
-  - (기본) 현재 `textureRect` 유지
-  - `--expand-rect` 사용 시 `textureRect`를 `m_Rect`로 확장
-  - `textureRectOffset`을 `(0,0)`으로 보정
-  - 쿼드 메쉬(4정점)로 보정
-- `tightclip` (`--image` 필요)
-  - PNG 알파 bbox 기준으로 `textureRect`를 타이트하게 재설정
-  - `textureRectOffset`을 `textureRect.xy`로 보정
-  - 쿼드 메쉬(4정점)로 보정
-- `tightmesh` (`--image` 필요)
-  - PNG 알파 기준으로 `textureRect`를 타이트하게 재설정
-  - `textureRectOffset`을 `textureRect.xy`로 보정
-  - 가능하면 폴리곤 메쉬 재생성(환경 의존), 실패 시 기존 메쉬 유지
+  - Set `settingsRaw` to FullRect bits
+  - (Default) keep current `textureRect`
+  - Use `--expand-rect` to expand `textureRect` to `m_Rect`
+  - set `textureRectOffset` to `(0,0)`
+  - rebuild quad mesh (4 vertices)
+- `tightclip` (requires `--image`)
+  - set `textureRect` from PNG alpha bounding box
+  - set `textureRectOffset` to `textureRect.xy`
+  - rebuild quad mesh (4 vertices)
+- `tightmesh` (requires `--image`)
+  - set `textureRect` from PNG alpha bounding box
+  - set `textureRectOffset` to `textureRect.xy`
+  - try rebuilding polygon mesh (environment-dependent), otherwise keep existing mesh
 
-동작 규칙:
-- **인자 있음**: `<원본이름>.<mode>.json` 파일 생성 (원본 유지)
-- **인자 없음**: 현재 폴더(또는 `--dir`)의 JSON 중 `.fullrect/.tightclip/.tightmesh.json` 제외 파일을 직접 수정
+Behavior:
+- **With input arguments**: create `<original_name>.<mode>.json` (keep original file)
+- **Without input arguments**: in-place patch JSON files in current directory (or `--dir`), excluding `.fullrect/.tightclip/.tightmesh.json`
 
-CLI 옵션(전체):
+CLI options (full list):
 
-- `inputs` (위치 인자, 0개 이상)
-  - 지정 시 각 입력 JSON으로부터 `<이름>.<mode>.json` 생성
-  - 기본값: 없음
+- `inputs` (positional, zero or more)
+  - If specified, creates `<name>.<mode>.json` for each input
+  - Default: none
 - `--dir PATH`
-  - 인자 없을 때 배치 대상 폴더
-  - 기본값: 현재 폴더(`.`)
+  - Target folder for batch mode when no positional inputs are given
+  - Default: current folder (`.`)
 - `--recursive`
-  - 인자 없을 때 하위 폴더까지 재귀 탐색
-  - 기본값: `False`
+  - Recursively scan subfolders in batch mode (no positional inputs)
+  - Default: `False`
 - `--mode fullrect|tightclip|tightmesh`
-  - 목표 모드
-  - 기본값: `fullrect`
+  - Target mode
+  - Default: `fullrect`
 - `--image PATH`
-  - `tightclip`/`tightmesh`에서 사용할 PNG 이미지
-  - `fullrect`에서는 선택 사항
+  - PNG image used by `tightclip`/`tightmesh`
+  - Optional in `fullrect`
 - `--expand-rect`
-  - `fullrect`에서 `textureRect`를 `m_Rect`로 확장
-  - 기본값: `False` (즉, 기본은 확장 안 함)
+  - For `fullrect` only: expand `textureRect` to `m_Rect`
+  - Default: `False` (no expansion by default)
 
-예시:
+Examples:
 
-1. 단일 파일 입력 -> `<이름>.fullrect.json` 생성
+1. Single input -> create `<name>.fullrect.json`
 ```bat
-UABEA_sprite_json_edit.exe "字 A-sharedassets0.assets.bak_before_sprite_replace-186.json"
+UABEA_sprite_json_edit_en.exe "字 A-sharedassets0.assets.bak_before_sprite_replace-186.json"
 ```
 
-2. 단일 파일 입력 -> `<이름>.tightclip.json` 생성 (`--image` 필수)
+2. Single input -> create `<name>.tightclip.json` (requires `--image`)
 ```bat
-UABEA_sprite_json_edit.exe --mode tightclip --image "C:\path\to\字 A.sprite.png" "字 A-sharedassets0.assets.bak_before_sprite_replace-186.json"
+UABEA_sprite_json_edit_en.exe --mode tightclip --image "C:\path\to\字 A.sprite.png" "字 A-sharedassets0.assets.bak_before_sprite_replace-186.json"
 ```
 
-3. 단일 파일 입력 -> `<이름>.tightmesh.json` 생성 (`--image` 필수)
+3. Single input -> create `<name>.tightmesh.json` (requires `--image`)
 ```bat
-UABEA_sprite_json_edit.exe --mode tightmesh --image "C:\path\to\字 A.sprite.png" "字 A-sharedassets0.assets.bak_before_sprite_replace-186.json"
+UABEA_sprite_json_edit_en.exe --mode tightmesh --image "C:\path\to\字 A.sprite.png" "字 A-sharedassets0.assets.bak_before_sprite_replace-186.json"
 ```
 
-4. 현재 폴더 일괄 수정 (보정 JSON suffix 제외)
+4. Batch in current folder (excluding generated mode suffix files)
 ```bat
-UABEA_sprite_json_edit.exe
+UABEA_sprite_json_edit_en.exe
 ```
 
-5. 특정 폴더 일괄 수정
+5. Batch in specific folder
 ```bat
-UABEA_sprite_json_edit.exe --dir "C:\path\to\json_folder"
+UABEA_sprite_json_edit_en.exe --dir "C:\path\to\json_folder"
 ```
 
-6. 특정 폴더 재귀 일괄 수정
+6. Recursive batch in specific folder
 ```bat
-UABEA_sprite_json_edit.exe --dir "C:\path\to\json_folder" --recursive
+UABEA_sprite_json_edit_en.exe --dir "C:\path\to\json_folder" --recursive
 ```
 
-## 참고
+## Notes
 
-- `Managed` 폴더는 Sprite 수정 작업에 필요하지 않습니다.
-- 입력 경로는 게임 루트 / `_Data` / 단일 Unity 자산 파일(확장자 무관)을 지원합니다.
-- `fullrect` 교체 시 `settingsRaw`/메쉬/`textureRectOffset`은 FullRect 규칙으로 보정됩니다.
-  (`textureRect`는 기본적으로 JSON 값 유지, 필요 시 `tightclip -> fullrect` 복원 흐름에서 전체 캔버스 기준으로 자동 복원)
-- `tightmesh`는 알파 외곽선으로 생성한 폴리곤 메쉬를 `m_VertexData/m_IndexBuffer/m_SubMeshes`에 반영합니다.
-  - `tightmesh` 품질 향상을 위해 `opencv-python-headless`, `mapbox-earcut`, `numpy`를 권장합니다.
-- `--gamepath`에 게임 루트 또는 `_Data`를 줄 때 `_Data` 전체를 기본 재귀 스캔합니다.
-  (`.assets`뿐 아니라 Unity 직렬화 파일 후보를 함께 대상으로 잡고, `UnityPy.load` 실패 파일은 자동 스킵합니다.)
-- Texture2D 로드 중 `.resS`가 누락된 항목은 프로그램 전체 중단 대신 해당 항목만 스킵합니다.
+- `Managed` folder is not required for Sprite-only modifications.
+- Input path supports game root / `_Data` / single `.assets` file.
+- In `fullrect` replacement, the tool updates `textureRect/textureRectOffset` to match `m_Rect` together with `settingsRaw`.
+- `tightmesh` writes an alpha-outline polygon mesh into `m_VertexData/m_IndexBuffer/m_SubMeshes`.
+  - For better `tightmesh` quality, `opencv-python-headless`, `mapbox-earcut`, and `numpy` are recommended.
+- When `--gamepath` is a game root or `_Data` folder, the tool recursively scans the entire `_Data` folder by default.
+  (It includes Unity serialized-file candidates beyond `.assets`, and auto-skips files that fail `UnityPy.load`.)
+- If a Texture2D `.resS` resource is missing, that entry is skipped instead of aborting the entire run.
 
-## 라이선스
+## License
 
 [MIT License](LICENSE)
+
+## Unity affiliation and use
+
+This is an independent project. It is not affiliated with, sponsored by, or endorsed by Unity Technologies. Unity and related marks are trademarks of Unity Technologies or its affiliates.
+
+This software is provided as is, without warranty, under the [project license](LICENSE) and to the extent permitted by applicable law. Use it at your own risk, work on backups, and only use it with content you are authorized to access or modify. The project license does not grant rights to third-party content or components.
