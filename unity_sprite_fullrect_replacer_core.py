@@ -951,7 +951,8 @@ def _save_texture_with_unitycn_fallback(
 def image_equal(a: Image.Image, b: Image.Image) -> bool:
     if a.size != b.size:
         return False
-    return ImageChops.difference(a, b).getbbox() is None
+    # The default RGBA bounding box ignores RGB when alpha is unchanged.
+    return ImageChops.difference(a, b).getbbox(alpha_only=False) is None
 
 
 def convert_settings_raw(raw: int, mode: Mode) -> int:

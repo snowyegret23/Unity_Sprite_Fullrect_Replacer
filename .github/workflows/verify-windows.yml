@@ -26,6 +26,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install pyinstaller UnityPy Pillow TypeTreeGeneratorAPI fmod_toolkit archspec opencv-python-headless mapbox-earcut numpy
 
+      - name: Run regression tests
+        run: python -m unittest discover -s tests -v
+
       - name: Build executables
         run: |
           pyinstaller --onefile --name unity_sprite_fullrect_replacer --collect-all UnityPy --collect-all TypeTreeGeneratorAPI --collect-all fmod_toolkit --collect-all archspec --collect-all cv2 --collect-all mapbox_earcut unity_sprite_fullrect_replacer.py
